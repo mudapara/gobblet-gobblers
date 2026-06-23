@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#7ec8e3">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>ゴブレットゴブラーズ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="rainbow"></div>
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="cloud cloud-4"></div>
+    <div class="star star-1">✦</div>
+    <div class="star star-2">✧</div>
+    <div class="star star-3">✦</div>
+    <div class="star star-4">★</div>
+    <div class="star star-5">✧</div>
+    <div class="float-emoji e1">🍄</div>
+    <div class="float-emoji e2">🌸</div>
+    <div class="float-emoji e3">🦋</div>
+    <div class="float-emoji e4">⭐</div>
+    <div class="float-emoji e5">🌈</div>
+    <div class="float-emoji e6">🎈</div>
+    <div class="float-gobbler g1"><span class="mini-piece blue"></span></div>
+    <div class="float-gobbler g2"><span class="mini-piece orange"></span></div>
+    <div class="hill hill-1"></div>
+    <div class="hill hill-2"></div>
+    <div class="grass"></div>
+    <div class="flower-row">
+      <span>🌼</span><span>🌷</span><span>🌻</span><span>🌺</span><span>🌼</span>
+    </div>
+  </div>
+
+  <div id="app">
+    <!-- ロビー画面 -->
+    <section id="lobby" class="screen active">
+      <header class="title-header">
+        <div class="logo-gobblers">
+          <div class="logo-piece blue size-3"><span class="eyes happy"></span></div>
+          <div class="logo-piece orange size-2"><span class="eyes happy"></span></div>
+          <div class="logo-piece blue size-1"><span class="eyes happy"></span></div>
+        </div>
+        <h1>ゴブレット<br>ゴブラーズ</h1>
+        <p class="subtitle">3つ並べて勝とう！</p>
+      </header>
+
+      <div class="lobby-card" id="lobby-form">
+        <div class="settings-group">
+          <p class="settings-label">⚔️ 先攻・後攻</p>
+          <div class="radio-group" id="first-player-options">
+            <label class="radio-chip"><input type="radio" name="firstPlayer" value="random" checked><span>🎲 ランダム</span></label>
+            <label class="radio-chip"><input type="radio" name="firstPlayer" value="host"><span>自分が先攻</span></label>
+            <label class="radio-chip"><input type="radio" name="firstPlayer" value="guest"><span>相手が先攻</span></label>
+          </div>
+        </div>
+        <div class="settings-group">
+          <label class="toggle-chip">
+            <input type="checkbox" id="accident-mode">
+            <span>💥 アクシデントモード</span>
+          </label>
+          <p class="settings-hint">長考すると岩が降ったり、アイテムが出たり…！</p>
+        </div>
+
+        <button id="btn-create" class="btn btn-primary">ルームを作る</button>
+        <button id="btn-solo" class="btn btn-solo">🤖 COMと対戦（1人プレイ）</button>
+        <div class="divider"><span>または</span></div>
+        <div class="join-form">
+          <input type="text" id="room-code-input" placeholder="ルームコード" maxlength="6" autocomplete="off" autocapitalize="characters">
+          <button id="btn-join" class="btn btn-secondary">参加する</button>
+        </div>
+        <p id="lobby-error" class="error-msg hidden"></p>
+      </div>
+
+      <div id="waiting-room" class="waiting-room hidden">
+        <p class="waiting-label">ルームコードを友達に送ってね</p>
+        <div class="room-code-display" id="display-room-code">------</div>
+        <button id="btn-copy-code" class="btn btn-small">コードをコピー</button>
+        <div id="host-settings" class="host-settings hidden">
+          <p class="settings-label">ルーム設定（変更できます）</p>
+          <div class="radio-group" id="waiting-first-player">
+            <label class="radio-chip"><input type="radio" name="waitFirst" value="random" checked><span>🎲 ランダム</span></label>
+            <label class="radio-chip"><input type="radio" name="waitFirst" value="host"><span>自分が先攻</span></label>
+            <label class="radio-chip"><input type="radio" name="waitFirst" value="guest"><span>相手が先攻</span></label>
+          </div>
+          <label class="toggle-chip">
+            <input type="checkbox" id="waiting-accident">
+            <span>💥 アクシデントモード</span>
+          </label>
+        </div>
+        <div class="waiting-spinner">
+          <div class="spinner"></div>
+          <p>相手の参加を待っています…</p>
+        </div>
+      </div>
+
+      <footer class="rules-hint">
+        <details>
+          <summary>ルール</summary>
+          <ul>
+            <li>3×3のマスにコマを置き、3つ並べたら勝ち</li>
+            <li>大きいコマで小さいコマを「ゴブル！」できる</li>
+            <li>重ねたコマの下は見えなくなる（記憶がカギ！）</li>
+            <li>盤上の自分のコマを別のマスに動かせる</li>
+            <li>1人プレイ：COMと対戦もできる</li>
+            <li>アクシデントモード：長考でイベント発生！</li>
+          </ul>
+        </details>
+      </footer>
+    </section>
+
+    <!-- ゲーム画面 -->
+    <section id="game" class="screen">
+      <header class="game-header">
+        <div class="player-info opponent" id="opponent-info">
+          <span class="player-label">相手</span>
+          <span class="player-color orange">オレンジ</span>
+          <span class="player-timer" id="opponent-timer">⏱ 0:00</span>
+        </div>
+        <div class="turn-indicator" id="turn-indicator">あなたの番</div>
+        <div class="player-info self" id="self-info">
+          <span class="player-label">あなた</span>
+          <span class="player-color blue">ブルー</span>
+          <span class="player-timer" id="self-timer">⏱ 0:00</span>
+        </div>
+      </header>
+
+      <div id="accident-banner" class="accident-banner hidden"></div>
+
+      <div class="board-toolbar">
+        <label class="btn btn-small btn-ghost board-photo-btn">
+          📷 盤面の写真
+          <input type="file" id="board-photo-input" accept="image/*" hidden>
+        </label>
+        <button id="btn-clear-photo" class="btn btn-small btn-ghost hidden">写真を消す</button>
+      </div>
+
+      <div class="board-wrapper">
+        <div class="board-frame">
+          <div id="board" class="board"></div>
+          <div id="accident-fx" class="accident-fx hidden"></div>
+        </div>
+      </div>
+
+      <div id="items-area" class="items-area hidden">
+        <p class="items-label">🎁 アイテム</p>
+        <div id="items" class="items"></div>
+      </div>
+
+      <div class="supply-area">
+        <p class="supply-label" id="supply-label">置くコマを選んでください</p>
+        <div id="supply" class="supply"></div>
+      </div>
+
+      <div id="game-message" class="game-message hidden"></div>
+
+      <div class="game-actions">
+        <button id="btn-undo" class="btn btn-small btn-ghost hidden">↩ 一手戻る</button>
+        <button id="btn-cancel-move" class="btn btn-small btn-ghost hidden">選択をやめる</button>
+        <button id="btn-rematch" class="btn btn-primary hidden">もう一度</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
