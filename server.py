@@ -13,7 +13,7 @@ from pathlib import Path
 
 from aiohttp import web
 
-from com_ai import COM_PLAYER, choose_com_action
+from com_ai import COM_PLAYER, choose_com_action, choose_random_action
 from game_logic import (
     cancel_move_selection,
     create_game_state,
@@ -119,14 +119,21 @@ async def schedule_com_move(room: dict) -> None:
     if game.get("currentPlayer") != COM_PLAYER:
         return
 
-    await asyncio.sleep(0.4 + random.random() * 0.6)
+    await asyncio.sleep(0.5 + random.random() * 0.5)
 
     if room.get("game") is not game or room.get("status") != "playing":
         return
     if game.get("currentPlayer") != COM_PLAYER or game.get("winner"):
         return
 
-    action = choose_com_action(game, COM_PLAYER)
+    try:
+        action = await asyncio.wait_for(
+            asyncio.to_thread(choose_com_action, game, COM_PLAYER),
+            timeout=2.5,
+        )
+    except asyncio.TimeoutError:
+        action = await asyncio.to_thread(choose_random_action, game, COM_PLAYER)
+
     if not action:
         return
 
@@ -254,6 +261,22 @@ async def websocket_handler(request: web.Request) -> web.WebSocketResponse:
                     await after_game_start(room)
                 else:
                     await broadcast_room(room, "gameStart")
+
+        elif msg_type == "leaveRoom":
+            code = client.room_code
+            if not code:
+                continue
+            room = rooms.get(code)
+            if room:
+                if room.get("host") is client:
+                    room["host"] = None
+                if room.get("guest") is client:
+                    room["guest"] = None
+                if room.get("solo") or (not room.get("host") and not room.get("guest")):
+                    rooms.pop(code, None)
+            client.room_code = None
+            client.player_num = None
+            await send_json(ws, {"type": "leftRoom"})
 
         else:
             await send_json(ws, {"type": "error", "message": "不明なリクエストです"})

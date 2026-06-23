@@ -19,8 +19,8 @@ NEIGHBORS = {
     6: [3, 7], 7: [6, 4, 8], 8: [5, 7],
 }
 
-SLOW_TURN_MS = 18_000
-ITEM_GIFT_MS = 50_000
+SLOW_TURN_MS = 12_000
+ITEM_GIFT_MS = 40_000
 
 
 def create_empty_board() -> list[list[dict[str, int]]]:

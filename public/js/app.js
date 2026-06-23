@@ -151,6 +151,10 @@ function handleMessage(msg) {
       stopTimer();
       break;
 
+    case 'leftRoom':
+      returnToLobby();
+      break;
+
     case 'error':
       if (lobby.classList.contains('active')) {
         showLobbyError(msg.message);
@@ -183,6 +187,26 @@ function showWaitingRoom(code) {
 function showGame() {
   lobby.classList.remove('active');
   gameScreen.classList.add('active');
+}
+
+function returnToLobby() {
+  stopTimer();
+  gameState = null;
+  roomCode = null;
+  isSolo = false;
+  myPlayer = null;
+  selectedSupplySize = null;
+  selectedItem = null;
+  lastAccidentId = null;
+
+  gameScreen.classList.remove('active');
+  lobby.classList.add('active');
+  $('#lobby-form').classList.remove('hidden');
+  waitingRoom.classList.add('hidden');
+  $('#host-settings').classList.add('hidden');
+  lobbyError.classList.add('hidden');
+  accidentBanner.classList.add('hidden');
+  gameMessage.classList.add('hidden');
 }
 
 function showToast(msg) {
@@ -558,6 +582,13 @@ $('#btn-create').addEventListener('click', () => {
 $('#btn-solo').addEventListener('click', () => {
   lobbyError.classList.add('hidden');
   send({ type: 'startSolo', settings: getSettings() });
+});
+
+$('#btn-leave').addEventListener('click', () => {
+  if (confirm('ゲームを中断してタイトルに戻りますか？')) {
+    send({ type: 'leaveRoom' });
+    returnToLobby();
+  }
 });
 
 $('#btn-join').addEventListener('click', () => {

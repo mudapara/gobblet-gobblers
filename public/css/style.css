@@ -463,6 +463,33 @@ body {
   align-items: center;
   padding: 8px 0;
   gap: 6px;
+  position: relative;
+}
+
+.btn-leave {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 8px var(--shadow);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #666;
+  cursor: pointer;
+  z-index: 2;
+  touch-action: manipulation;
+}
+.btn-leave:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.game-header .player-info.opponent {
+  margin-left: 40px;
 }
 
 .player-info {
